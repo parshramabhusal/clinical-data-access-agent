@@ -1,0 +1,3 @@
+{"requester": "Internal safety scientist", "role": "internal_researcher", "purpose": "safety_analysis",
+ "dataset": "ae_anon", "columns": ["USUBJID", "AEDECOD", "AESEV"],
+ "justification": "Review adverse event severity by subject for the quarterly safety report."}

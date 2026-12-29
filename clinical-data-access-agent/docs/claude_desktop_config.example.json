@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "clinical-data-access": {
+      "command": "python",
+      "args": ["-m", "access.server"],
+      "cwd": "C:/path/to/clinical-data-access-agent"
+    }
+  }
+}

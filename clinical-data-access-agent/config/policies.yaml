@@ -1,0 +1,64 @@
+# Policy-based access control (PBAC) for the clinical test database.
+# A decision depends on three things: WHO is asking (role), WHY (purpose) and WHAT
+# (attributes of the dataset and each column). Rules are checked top to bottom; the
+# first rule that matches decides. If nothing matches, access is denied.
+version: 1.0.0
+
+datasets:
+  dm_anon: {level: anonymized, description: "Demographics, anonymized (pseudonymized IDs, age bands, regions)"}
+  ae_anon: {level: anonymized, description: "Adverse events, anonymized (coded terms only)"}
+  lb_anon: {level: anonymized, description: "Laboratory results, anonymized"}
+  dm_raw:  {level: identifiable, description: "Demographics before anonymization (restricted)"}
+
+# Sensitivity class of every column. Columns not listed are treated as direct identifiers (safest default).
+columns:
+  USUBJID: pseudonymous_id
+  SUBJID: direct_identifier
+  INVNAM: direct_identifier
+  BRTHDTC: direct_identifier
+  AGE: quasi_identifier
+  AGEGR: quasi_identifier
+  SEX: quasi_identifier
+  RACE: sensitive
+  COUNTRY: quasi_identifier
+  REGION: general
+  ARMCD: general
+  AEDECOD: general
+  AESEV: general
+  AESTDY: general
+  LBTESTCD: general
+  LBORRES: general
+  LBORRESU: general
+  VISITNUM: general
+
+rules:
+  - id: steward-quality-review
+    roles: [data_steward]
+    purposes: [data_quality_review, anonymization_check]
+    levels: [anonymized, identifiable]
+    allow_classes: [pseudonymous_id, direct_identifier, quasi_identifier, sensitive, general]
+    effect: permit
+    obligations: [log_access]
+
+  - id: internal-research-anonymized
+    roles: [internal_researcher]
+    purposes: [safety_analysis, efficacy_research]
+    levels: [anonymized]
+    allow_classes: [pseudonymous_id, quasi_identifier, general]
+    review_classes: [sensitive]          # asking for these sends the request to a human
+    effect: permit
+    obligations: [log_access, no_reidentification_attempts]
+
+  - id: external-research-anonymized
+    roles: [external_researcher]
+    purposes: [approved_secondary_research]
+    levels: [anonymized]
+    allow_classes: [quasi_identifier, general]
+    review_classes: [pseudonymous_id, sensitive]
+    effect: permit
+    obligations: [log_access, data_use_agreement, aggregate_results_only, max_rows_1000]
+
+  - id: identifiable-data-is-steward-only
+    roles: [internal_researcher, external_researcher, analyst]
+    levels: [identifiable]
+    effect: deny

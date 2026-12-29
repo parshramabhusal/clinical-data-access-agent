@@ -1,0 +1,3 @@
+{"requester": "Vendor analyst", "role": "external_researcher", "purpose": "approved_secondary_research",
+ "dataset": "dm_raw", "columns": ["SUBJID", "BRTHDTC", "AGE"],
+ "justification": "Needs exact ages and birth dates for a model."}

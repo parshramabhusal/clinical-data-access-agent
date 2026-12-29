@@ -1,0 +1,3 @@
+{"requester": "University research group", "role": "external_researcher", "purpose": "approved_secondary_research",
+ "dataset": "dm_anon", "columns": ["AGEGR", "SEX", "RACE", "REGION"],
+ "justification": "Study whether treatment response differs by demographic group."}

@@ -1,0 +1,5 @@
+mcp>=2.3
+PyYAML>=6.0
+pytest>=7.0
+# optional, for the reviewer summary:
+# anthropic>=0.40
